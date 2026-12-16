@@ -163,7 +163,7 @@ function detail(g){
   const meta=el('div','meta')
   meta.append(platform(g),el('span','',g.category))
   const facts=el('div','facts')
-  facts.textContent=[g.version,g.size?g.size+' MiB · ZIP':g.touch?'电脑 / 手机':'电脑浏览器'].filter(Boolean).join('　')
+  facts.textContent=[g.version,g.size?'Windows 下载 '+g.size+' MiB · ZIP':g.touch?'电脑 / 手机':'电脑浏览器'].filter(Boolean).join('　')
   const buttons=el('div','actions')
   addLaunchers(buttons,g)
   if(g.backup){
