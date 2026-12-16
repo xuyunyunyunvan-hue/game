@@ -59,3 +59,22 @@ dialog .circle{position:absolute;top:12px;right:12px;font-size:25px}
 @media(max-width:950px){.info{padding:20px}.primary,.secondary{padding:11px 9px;font-size:15px}#cards{gap:18px}.hero{grid-template-columns:1fr;gap:26px}.hero .art{max-width:720px}.summary{font-size:15px}}
 @media(max-width:760px){.wrap{width:min(92%,580px)}.top{height:70px}.brand{font-size:31px;gap:8px}.brand img{width:36px}.share{padding:8px 12px;font-size:14px}.toolbar{align-items:stretch;flex-direction:column;gap:16px;padding:26px 0 20px}.tabs{gap:2px}.tabs button{flex:auto;padding:8px 3px;gap:4px}.tabs .symbol{width:15px}.tabs .symbol svg{width:15px}#cards,.shots{grid-template-columns:1fr;gap:22px}.card{border-radius:16px}.info{padding:19px 18px 20px}.favorite{top:12px;right:12px;width:38px;height:38px}.category{margin:6px 0}.summary{margin-bottom:20px}.actions{gap:9px}h2{font-size:23px}.platform{font-size:14px}.back{margin:24px 0}.sectionTitle{margin:32px 0 12px}.primary,.secondary{min-height:45px}.intro h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.poster img.board{position:absolute;width:157%;height:auto;max-width:none;left:-52%;top:50%;translate:0 -50%}
+.dual{gap:8px;flex-wrap:wrap}
+.dual a{white-space:nowrap;padding-inline:10px;gap:6px}
+.card .dual .secondary:last-child{flex:.6}
+.meta{flex-wrap:wrap;white-space:normal}
+.summary{text-wrap:balance}
+.intro .dual .download{flex:auto}
+.three .card{container-type:inline-size}
+@container(max-width:338px){.line h2{font-size:20px}.line .platform{font-size:14px}.line .platform .symbol{display:none}}
+@media(min-width:1080px){
+  #cards.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .three .info{padding:20px}
+  .three h2{font-size:22px}
+  .three .line{gap:6px}
+  .three .platform{gap:4px}
+  .three .actions a{font-size:15px}
+  .three .summary{font-size:15px}
+}
+@media(max-width:410px){.dual a{font-size:14px;padding-inline:8px}.line{gap:6px}}

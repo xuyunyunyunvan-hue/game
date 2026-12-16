@@ -68,19 +68,29 @@ function favorite(g){
   update()
   return btn
 }
-function link(g,cls) {
+const canPlay=g=>g.kind!=='windows'||Boolean(g.playUrl)
+function link(g,cls,download=!canPlay(g)) {
   const a=el('a',cls)
-  a.href=g.target
-  if(g.kind!=='windows'){a.target='_blank';a.rel='noopener noreferrer'}
+  a.href=download?g.target:(g.playUrl||g.target)
+  if(!download){a.target='_blank';a.rel='noopener noreferrer'}
   else a.download=''
   return a
 }
-function launch(g){
-  const a=link(g,'primary')
-  const win=g.kind==='windows'
-  a.append(icon(win?'download':'play'),win?'下载游戏':'立即游玩')
-  a.setAttribute('aria-label',(win?'下载':'游玩')+g.title)
-  return a
+function addLaunchers(container,g){
+  if(canPlay(g)){
+    const a=link(g,'primary',false)
+    a.append(icon('play'),'立即游玩')
+    a.setAttribute('aria-label','游玩'+g.title)
+    container.append(a)
+  }
+  if(g.kind==='windows'){
+    const a=link(g,g.playUrl?'secondary download':'primary',true)
+    a.append(icon('download'),g.playUrl?(game?'Windows 下载':'下载'):'下载游戏')
+    a.setAttribute('aria-label','下载'+g.title)
+    a.title='Windows ZIP · '+g.size+' MiB'
+    container.append(a)
+  }
+  if(g.playUrl)container.classList.add('dual')
 }
 function cover(g){
   const box=el('div','art')
@@ -90,13 +100,15 @@ function cover(g){
   img.alt=g.title
   img.src=g.cover
   if(g.id==='longyou' && g.originalArt) img.className='framed'
+  if(g.boardArt) img.className='board'
   a.append(img)
   box.append(a,favorite(g))
   return box
 }
 function platform(g){
   const span=el('span','platform')
-  if(g.kind==='windows')span.append(icon('windows'),'Windows')
+  if(g.playUrl)span.append(icon('screen'),'网页 / Windows')
+  else if(g.kind==='windows')span.append(icon('windows'),'Windows')
   else{
     span.append(icon('screen'))
     if(g.touch)span.append(icon('phone'))
@@ -114,15 +126,17 @@ function card(g){
   title.append(titleLink)
   line.append(title, platform(g))
   const actions=el('div','actions')
-  const more=el('a','secondary','查看详情')
+  const more=el('a','secondary',g.playUrl?'详情':'查看详情')
   more.href=titleLink.href
-  actions.append(launch(g),more)
+  addLaunchers(actions,g)
+  actions.append(more)
   info.append(line,el('div','category',g.category),el('p','summary',g.summary),actions)
   c.append(cover(g),info)
   return c
 }
 function grid(){
-  const games=all.filter(g=>filter==='全部'||(filter==='收藏'?likes.has(g.id):filter==='在线游玩'?g.kind!=='windows':g.kind==='windows'))
+  const games=all.filter(g=>filter==='全部'||(filter==='收藏'?likes.has(g.id):filter==='在线游玩'?canPlay(g):g.kind==='windows'))
+  $('#cards').classList.toggle('three',games.length>=3)
   $('#cards').replaceChildren(...games.map(card))
   $('#count').textContent=games.length
   if(!games.length) $('#cards').append(el('p','empty',filter==='收藏'?'还没有收藏。点击封面上的爱心，把喜欢的游戏留在这里。':'这个分类暂时没有游戏。'))
@@ -151,7 +165,7 @@ function detail(g){
   const facts=el('div','facts')
   facts.textContent=[g.version,g.size?g.size+' MiB · ZIP':g.touch?'电脑 / 手机':'电脑浏览器'].filter(Boolean).join('　')
   const buttons=el('div','actions')
-  buttons.append(launch(g))
+  addLaunchers(buttons,g)
   if(g.backup){
     const backup=el('a','secondary','备用链接')
     backup.href=g.backup
