@@ -5,9 +5,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .wrap{width:min(1160px,90%);margin:auto}
 header{border-bottom:1px solid #ffffff16}
 .top,.brand,.share,.toolbar,.tabs,.tabs button,h1,.circle,.primary,.secondary,.line,.platform,.actions,.meta,.back{display:flex;align-items:center}
-.top,.toolbar,.line{justify-content:space-between}.top{height:86px}
+.top,.toolbar,.line{justify-content:space-between}
 .brand{gap:11px;font:italic 900 36px/1 Arial,sans-serif;letter-spacing:-2px;padding-bottom:6px}
 .brand img{margin-top:5px}
+.top{gap:14px;min-height:86px;height:auto;padding-block:12px}
+.brand{min-width:0}
+.brand img,.share{flex-shrink:0}
+.brand span{min-width:0;overflow-wrap:anywhere;line-height:1.2}
 .symbol,.symbol svg{display:block;width:1.18em;height:1.18em;flex:none}
 .share,.secondary,.primary{justify-content:center;gap:9px;font-weight:600;border-radius:11px;transition:background .18s,color .18s}
 .share{border:1px solid #393c40;font-size:14px;padding:9px 16px;color:#e2e3e6}
@@ -79,3 +83,4 @@ dialog .circle{position:absolute;top:12px;right:12px;font-size:25px}
   .three .summary{font-size:15px}
 }
 @media(max-width:410px){.dual a{font-size:14px;padding-inline:8px}.line{gap:6px}}
+@media(max-width:760px){.top{min-height:70px;height:auto}.brand span{font-size:clamp(21px,6vw,31px);letter-spacing:-.5px}}
