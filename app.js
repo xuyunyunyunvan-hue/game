@@ -32,7 +32,8 @@ function toast(msg){
   timeout = setTimeout(()=>box.hidden=true,3000)
 }
 async function share(){
-  const url = location.href.split(/[?#]/)[0]
+  const play=game?.sharePlay&&(game.playUrl||(game.kind!=='windows'&&game.target))
+  const url=play?new URL(play,document.baseURI).href:location.href.split(/[?#]/)[0]
   if(navigator.share && matchMedia('(pointer:coarse)').matches) {
     try { await navigator.share({title:document.title,url});return }
     catch(e){if(e.name==='AbortError')return}
@@ -44,7 +45,7 @@ async function share(){
 }
 const main = $('#main')
 const game = all.find(g=>g.id===document.body.dataset.game)
-$('#share').append(icon("share"),game?'分享游戏':'分享游戏馆')
+$('#share').append(icon("share"),game?.sharePlay?'分享游玩链接':game?'分享游戏':'分享游戏馆')
 $('#share').onclick=share
 const storageKey='game.likes.v1'
 let likes=new Set()
@@ -102,6 +103,12 @@ function cover(g){
   if(g.id==='longyou' && g.originalArt) img.className='framed'
   if(g.boardArt) img.className='board'
   a.append(img)
+  if(g.titleArt){
+    const lettering=el('img','lettering')
+    lettering.alt=''
+    lettering.src=g.titleArt
+    a.append(lettering)
+  }
   box.append(a,favorite(g))
   return box
 }
@@ -136,7 +143,7 @@ function card(g){
 }
 function grid(){
   const games=all.filter(g=>filter==='全部'||(filter==='收藏'?likes.has(g.id):filter==='在线游玩'?canPlay(g):g.kind==='windows'))
-  $('#cards').classList.toggle('three',games.length>=3)
+  $('#cards').classList.toggle('three',games.length>=3&&games.length!==4)
   $('#cards').replaceChildren(...games.map(card))
   $('#count').textContent=games.length
   if(!games.length) $('#cards').append(el('p','empty',filter==='收藏'?'还没有收藏。点击封面上的爱心，把喜欢的游戏留在这里。':'这个分类暂时没有游戏。'))
