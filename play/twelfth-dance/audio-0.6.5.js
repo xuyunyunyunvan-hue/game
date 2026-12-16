@@ -27,9 +27,14 @@ function theatreAudio(bank,load,error){
         }
       }
       await Promise.all([decode(),decode(),decode()])
-      for(const id of clips.keys())if(!needed.includes(id))clips.delete(id)
       ready=true
     }catch(e){error(e)}
+  }
+  function enter(scene){
+    // Unity still updates the previous score while the new artwork is loading.
+    // Retire those buffers only after the destination has restored its playback.
+    const needed=new Set(bank.scenes[scene])
+    for(const id of clips.keys())if(!needed.has(id))clips.delete(id)
   }
   function channel(n){
     if(!channels.has(n)){
@@ -66,6 +71,7 @@ function theatreAudio(bank,load,error){
     }
     const src=ctx.createBufferSource()
     src.buffer=buffer
+    let offset=0
     let volume=null
     if(op===3){
       volume=ctx.createGain()
@@ -73,18 +79,19 @@ function theatreAudio(bank,load,error){
       volume.connect(c.gain)
       src.connect(volume)
     }else{
+      src.loop=op===6?!!c.voice?.loop:!!value
+      if(op===6)offset=src.loop?value%buffer.duration:Math.min(value,Math.max(0,buffer.duration-.01))
       stop(c)
-      src.loop=!!value
       src.connect(c.gain)
       c.voice=src
-      c.start=ctx.currentTime
+      c.start=ctx.currentTime-offset
     }
     src.onended=()=>{
       if(c.voice===src)c.voice=null
       src.disconnect()
       if(volume)volume.disconnect()
     }
-    src.start()
+    src.start(0,offset)
   }
   function time(n){
     const c=channels.get(n)
@@ -92,5 +99,5 @@ function theatreAudio(bank,load,error){
     const t=ctx.currentTime-c.start,len=c.voice.buffer.duration
     return c.voice.loop?t%len:Math.min(t,len)
   }
-  return {command,prepare,time,get ready(){return ready}}
+  return {command,prepare,enter,time,get ready(){return ready}}
 }

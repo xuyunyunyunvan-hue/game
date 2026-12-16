@@ -69,7 +69,7 @@ dialog .circle{position:absolute;top:12px;right:12px;font-size:25px}
 .dual a{white-space:nowrap;padding-inline:10px;gap:6px}
 .card .dual .secondary:last-child{flex:.6}
 .meta{flex-wrap:wrap;white-space:normal}
-.summary{text-wrap:balance}
+.summary{text-wrap:balance;overflow-wrap:anywhere}
 .intro .dual .download{flex:auto}
 .three .card{container-type:inline-size}
 @container(max-width:338px){.line h2{font-size:20px}.line .platform{font-size:14px}.line .platform .symbol{display:none}}
